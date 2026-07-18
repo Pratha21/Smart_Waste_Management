@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Classify Waste - Smart Waste Management{% endblock %}
+{% block content %}
+
+<section class="classify-section">
+    <h1>AI Waste Classification</h1>
+    <p>Upload a photo of a waste item. The AI model (CNN) will classify it as
+       <strong>organic</strong>, <strong>recyclable</strong>, or <strong>hazardous</strong>
+       and suggest the correct disposal method.</p>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <input type="file" name="image" accept="image/png, image/jpeg" required>
+        <button type="submit" class="btn btn-primary">Classify</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <img src="{{ result.image_url }}" alt="uploaded waste image" class="result-image">
+        <div class="result-details">
+            <h2>Prediction: <span class="label-{{ result.label }}">{{ result.label|capitalize }}</span></h2>
+            <p>Confidence: {{ result.confidence }}%</p>
+            <ul class="prob-list">
+                {% for cls, p in result.probs.items() %}
+                <li>{{ cls|capitalize }}: {{ (p * 100) | round(1) }}%</li>
+                {% endfor %}
+            </ul>
+            <div class="disposal-tip">
+                <strong>Disposal Guidance:</strong> {{ result.disposal_tip }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

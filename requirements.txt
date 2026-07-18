@@ -1,0 +1,9 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.3
+Pillow==10.4.0
+numpy==1.26.4
+
+# Optional (only needed to train / run the real CNN model).
+# The app works with a heuristic fallback classifier without these.
+tensorflow==2.16.1

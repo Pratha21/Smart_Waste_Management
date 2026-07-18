@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Smart Waste Management{% endblock %}
+{% block content %}
+
+<section class="dashboard-header">
+    <h1>Live Bin Monitoring Dashboard</h1>
+    <div class="dashboard-controls">
+        <button id="simulateBtn" class="btn btn-primary">Simulate Sensor Update</button>
+        <label>
+            Route threshold:
+            <input type="number" id="thresholdInput" value="70" min="0" max="100" style="width:60px">
+            %
+        </label>
+        <button id="optimizeBtn" class="btn btn-secondary">Optimize Collection Route</button>
+    </div>
+</section>
+
+<section class="stats-row" id="statsRow">
+    <div class="stat-card"><span id="statTotal">--</span><label>Total Bins</label></div>
+    <div class="stat-card"><span id="statCritical">--</span><label>Critical Bins</label></div>
+    <div class="stat-card"><span id="statAvg">--</span><label>Avg Fill %</label></div>
+    <div class="stat-card"><span id="statClassifications">--</span><label>Images Classified</label></div>
+</section>
+
+<section class="dashboard-main">
+    <div id="map" class="map-panel"></div>
+
+    <div class="side-panel">
+        <h3>Bin Status</h3>
+        <div id="binList" class="bin-list">
+            {% for b in bins %}
+            <div class="bin-card status-{{ b.status() }}" data-id="{{ b.id }}">
+                <strong>{{ b.name }}</strong> <span class="badge">{{ b.status() }}</span>
+                <div>{{ b.location }}</div>
+                <div class="fill-bar-outer">
+                    <div class="fill-bar-inner" style="width: {{ b.fill_level }}%;"></div>
+                </div>
+                <div class="fill-text">{{ b.fill_level }}% full</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="route-panel" id="routePanel" style="display:none;">
+    <h3>Optimized Collection Route</h3>
+    <ol id="routeList"></ol>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
